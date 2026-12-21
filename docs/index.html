@@ -44,6 +44,12 @@ button:disabled{opacity:.55;cursor:default}
 @media(max-width:480px){.zeile{font-size:.75rem}.zeile.orte span{font-size:.6875rem;letter-spacing:-.02em}}
 .zeile.orte{margin-top:6px;font-weight:600}
 .zeile.orte span{display:block;font-weight:400;color:var(--ink2);margin-top:2px;white-space:nowrap}
+.zeile.orte.eng{align-items:start}
+.zeile.orte.eng div{white-space:nowrap;display:flex;justify-content:center}
+.zeile.orte.eng div:nth-child(3n+2){margin-top:1.35em}
+.zeile.orte.eng div:nth-child(3n){margin-top:2.7em}
+.zeile.orte.eng div:first-child{justify-content:start}
+.zeile.orte.eng span{display:none}
 .zeile.regionen{margin-top:8px}
 .zeile.regionen a{border-top:2px solid var(--land);margin:0 3px;padding-top:5px;font-weight:600;white-space:nowrap;display:flex;justify-content:center}
 svg{display:block;width:100%;overflow:visible}
@@ -250,6 +256,7 @@ function maleSchnitt(orte) {
   box.replaceChildren(s);
   const sp = `repeat(${n},minmax(0,1fr))`;
   $("schnitt-orte").style.gridTemplateColumns = $("schnitt-regionen").style.gridTemplateColumns = sp;
+  $("schnitt-orte").classList.toggle("eng", sw < 48);
   $("schnitt-orte").replaceChildren(...reihe.map(o => el("div", {}, o.name, el("span", {}, zahl(o.hoehe) + " m"))));
   $("schnitt-regionen").replaceChildren(...FOLGE.map(r => [r, reihe.filter(o => o.region === r).length]).filter(([, k]) => k)
     .map(([r, k]) => el("a", {href: "#" + r, style: `grid-column:span ${k}`}, REGIONEN[r])));
@@ -257,10 +264,10 @@ function maleSchnitt(orte) {
 
 /* ---------- Orte ---------- */
 function maleBalken(o, top, W) {
-  const tage = o.tage.filter(t => t.nr >= -ZURUECK), L = 26, H = 118, u = 96, sw = (W - L) / tage.length, b = Math.min(24, Math.max(3, sw - 2));
+  const tage = o.tage.filter(t => t.nr >= -ZURUECK), L = 30, H = 118, u = 96, sw = (W - L) / tage.length, b = Math.min(24, Math.max(3, sw - 2));
   const y = v => u - v / top * (u - 14);
   const s = sv("svg", {viewBox: `0 0 ${W} ${H}`, height: H, class: "balken", role: "img", "aria-label": `Regen pro Tag in ${o.name}, Werte in der Tabelle darunter`});
-  const schritt = top > 60 ? 40 : 20;
+  const schritt = top > 200 ? 100 : top > 60 ? 40 : 20;
   for (let v = 0; v <= top; v += schritt) {
     if (v !== ALARM) s.append(sv("path", {d: `M${L} ${y(v)}H${W}`, stroke: v ? "var(--line)" : "var(--axis)"}));
     if (v !== ALARM || schritt === 20) s.append(sv("text", {x: L - 6, y: y(v) + 4, "text-anchor": "end"}, v));
@@ -301,8 +308,8 @@ function tabelle(o) {
 }
 function maleOrte(orte) {
   const offen = new Set([...document.querySelectorAll("details[open]")].map(d => d.closest(".ort").dataset.ort));
-  const alle = orte.flatMap(o => o.tage.filter(t => t.nr >= -ZURUECK).map(t => t.regen || 0));
-  const top = Math.max(30, Math.ceil(Math.max(...alle) / 10) * 10);   // gleiche Skala für alle Orte
+  // Achse je Ort; mindestens 30 mm, damit die Starkregen-Linie immer sichtbar ist
+  const achse = o => Math.max(30, Math.ceil(Math.max(...o.tage.filter(t => t.nr >= -ZURUECK).map(t => t.regen || 0)) / 10) * 10);
   const ziel = $("regionen"); ziel.replaceChildren();
   FOLGE.forEach(r => {
     const hier = orte.filter(o => o.region === r); if (!hier.length) return;
@@ -321,7 +328,7 @@ function maleOrte(orte) {
       liste.append(karte);
       return [o, karte];
     }).forEach(([o, karte]) => {                    // erst alle Karten einhängen, dann messen
-      const W = karte.clientWidth - 32, bild = maleBalken(o, top, W);
+      const W = karte.clientWidth - 32, bild = maleBalken(o, achse(o), W);
       const d = tabelle(o); d.open = offen.has(o.name);
       karte.append(bild.s, d); tippe(karte, bild, W);
     });
@@ -329,7 +336,7 @@ function maleOrte(orte) {
   const i = c => el("i", {style: `background:var(${c})`});
   ziel.prepend(el("div", {class: "legende", style: "margin-top:32px"}, el("span", {}, el("b", {}, "Regen in mm pro Tag")),
     el("span", {}, i("--rain-past"), "vergangene Tage"), el("span", {}, i("--rain"), "Vorhersage"), el("span", {}, i("--rain-trend"), "nur Trend"),
-    el("span", {}, "gestrichelt: Starkregen ab 20 mm")));
+    el("span", {}, "gestrichelt: Starkregen ab 20 mm"), el("span", {}, "Achse je Ort verschieden")));
 }
 
 /* ---------- El Niño und Warnungen ---------- */
