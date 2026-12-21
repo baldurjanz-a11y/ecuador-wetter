@@ -61,6 +61,9 @@ svg text.stark{fill:var(--ink);font-weight:700;font-size:14px}
 .zwei{display:grid;gap:28px 40px;margin:28px 0 8px}
 @media(min-width:820px){.zwei{grid-template-columns:1fr 1fr}#schnitt{margin:0;padding:18px 20px 16px;border-radius:4px}}
 .zwei h2{margin-bottom:8px}
+.zwei.unten{margin-top:48px}
+.warnleiste{margin-top:24px;max-width:74ch}
+.warnleiste h2{margin-bottom:6px}
 .liste{list-style:none;margin:10px 0 0;padding:0}
 .liste li{padding:9px 0;border-top:1px solid var(--line);line-height:1.35}
 .liste time{display:block}
@@ -113,18 +116,25 @@ footer p+p{margin-top:8px}
     <div class="zeile regionen" id="schnitt-regionen"></div>
   </section>
 
-  <div class="zwei">
-    <section aria-labelledby="t-warn">
-      <h2 id="t-warn">Warnungen und Straßen</h2>
-      <div class="knoepfe">
-        <a href="https://www.ecu911.gob.ec/consulta-de-vias/">Straßensperrungen (ECU 911)</a>
-        <a href="https://servicios.inamhi.gob.ec/pronostico/">Wetterdienst Inamhi</a>
-        <a href="https://www.auswaertiges-amt.de/de/reiseundsicherheit/ecuadorsicherheit-223232">Auswärtiges Amt</a>
-      </div>
+  <section class="warnleiste" aria-labelledby="t-warn">
+    <h2 id="t-warn">Warnungen und Straßen</h2>
+    <p id="aa"></p>
+    <p class="leise" id="aa-stand"></p>
+    <div class="knoepfe">
+      <a href="https://www.ecu911.gob.ec/consulta-de-vias/">Straßensperrungen (ECU 911)</a>
+      <a href="https://servicios.inamhi.gob.ec/pronostico/">Wetterdienst Inamhi</a>
+      <a href="https://www.auswaertiges-amt.de/de/reiseundsicherheit/ecuadorsicherheit-223232">Auswärtiges Amt</a>
+    </div>
+  </section>
+
+  <div id="regionen"></div>
+
+  <div class="zwei unten">
+    <section aria-labelledby="t-news">
+      <h2 id="t-news">Schlagzeilen</h2>
+      <p class="leise">Von Primicias (Ecuador), maschinell ins Englische übersetzt. Der Link führt zum spanischen Artikel.</p>
       <ul class="liste" id="news"></ul>
       <p class="leise" id="news-stand"></p>
-      <p id="aa" style="margin-top:14px"></p>
-      <p class="leise" id="aa-stand"></p>
     </section>
     <section aria-labelledby="t-enso">
       <h2 id="t-enso">El Niño</h2>
@@ -136,13 +146,11 @@ footer p+p{margin-top:8px}
     </section>
   </div>
 
-  <div id="regionen"></div>
-
   <footer>
     <p><b>So liest du die Werte.</b> Das Urteil richtet sich nach dem nassesten der nächsten 3 Tage: unter 1 mm trocken, unter 5 mm leichte Schauer, unter 20 mm nass, ab 20 mm Starkregen. Die Schwellen sind selbst gewählt, keine amtlichen Warnstufen.</p>
     <p>Die Himmelssymbole vergleichen die vorhergesagte Sonnenstrahlung mit der bei klarem Himmel: ab 80 % sonnig, ab 60 % teils sonnig, ab 40 % meist bewölkt, darunter trüb. Sie gelten für den ganzen Tag. „Sonnig“ schließt einen Schauer am Nachmittag nicht aus.</p>
     <p>Alle Regenmengen stammen aus Wettermodellen, auch die vergangenen Tage. Örtliche Gewitter und Hanglagen treffen sie oft schlecht. Ab dem 8. Tag zeigt die Vorhersage nur noch einen Trend. Vor Fahrten zählen Inamhi und ECU 911.</p>
-    <p>Daten: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), <a href="https://www.cpc.ncep.noaa.gov/">NOAA Climate Prediction Center</a>, <a href="https://www.auswaertiges-amt.de/">Auswärtiges Amt</a>, Schlagzeilen von <a href="https://www.primicias.ec/">Primicias</a>.</p>
+    <p>Daten: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), <a href="https://www.cpc.ncep.noaa.gov/">NOAA Climate Prediction Center</a>, <a href="https://www.auswaertiges-amt.de/">Auswärtiges Amt</a>, Schlagzeilen von <a href="https://www.primicias.ec/">Primicias</a>, übersetzt mit Google Translate oder MyMemory.</p>
   </footer>
 </main>
 
@@ -410,6 +418,28 @@ function maleEnso() {
   $("enso-stand").textContent = `Abweichung der Meerestemperatur, relativ zu den gesamten Tropen. Messwoche um ${tagText(z[0], {day:"numeric", month:"numeric"})}` +
     (d.ausgabe ? `, NOAA-Bericht vom ${tagText(d.ausgabe, {day:"numeric", month:"numeric", year:"numeric"})}` : "") + (d.naechste ? `, nächster am ${tagText(d.naechste, {day:"numeric", month:"numeric", year:"numeric"})}` : "") + ".";
 }
+// Reserve, wenn GitHub nicht übersetzen konnte: der Browser fragt selbst, von der eigenen Adresse aus
+const SPEICHER_EN = "ecuador-wetter-en";
+const lesenEn = () => { try { return JSON.parse(localStorage.getItem(SPEICHER_EN)) || {}; } catch { return {}; } };
+const merkenEn = g => { try { localStorage.setItem(SPEICHER_EN, JSON.stringify(Object.fromEntries(Object.entries(g).slice(-60)))); } catch {} };
+async function uebersetzeTitel(text) {
+  const q = encodeURIComponent(text);
+  try {
+    const d = await json0(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=en&dt=t&q=${q}`);
+    const t = d[0].map(x => x && x[0]).filter(Boolean).join("").trim(); if (t) return t;
+  } catch {}
+  try {
+    const d = await json0(`https://api.mymemory.translated.net/get?langpair=es%7Cen&q=${q}`);
+    const t = new DOMParser().parseFromString(d.responseData.translatedText || "", "text/html").documentElement.textContent.trim();
+    if (d.responseStatus == 200 && t && !/MYMEMORY WARNING/i.test(t)) return t;
+  } catch {}
+  return null;
+}
+async function json0(url) {
+  const a = await fetch(url, {signal: AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined});
+  if (!a.ok) throw new Error("HTTP " + a.status);
+  return a.json();
+}
 function maleWarnungen() {
   const a = DATEN.reisehinweis, n = DATEN.news;
   if (a) {
@@ -419,7 +449,13 @@ function maleWarnungen() {
     $("aa-stand").textContent = `Hinweis geändert am ${zeitText(d.geaendert)}${d.aenderung ? ": " + d.aenderung : ""}. Geprüft ${zeitText(a.stand)}.`;
   } else $("aa").textContent = "Reisehinweis noch nicht abgerufen.";
   if (n) {
-    $("news").replaceChildren(...n.daten.map(x => el("li", {}, el("time", {class: "leise", datetime: x.zeit}, zeitText(x.zeit)), el("a", {href: /^https:\/\//.test(x.link) ? x.link : "#", lang: "es"}, x.titel))));
+    const gemerkt = lesenEn();
+    $("news").replaceChildren(...n.daten.map(x => {
+      const en = x.titel_en || gemerkt[x.link + "|" + x.titel];
+      const a = el("a", {href: /^https:\/\//.test(x.link) ? x.link : "#", lang: en ? "en" : "es", title: x.titel}, en || x.titel);
+      if (!en) uebersetzeTitel(x.titel).then(t => { if (!t) return; a.textContent = t; a.lang = "en"; const g = lesenEn(); g[x.link + "|" + x.titel] = t; merkenEn(g); });
+      return el("li", {}, el("time", {class: "leise", datetime: x.zeit}, zeitText(x.zeit)), a);
+    }));
     $("news-stand").textContent = n.daten.length ? `Schlagzeilen abgerufen ${zeitText(n.stand)}` : `Keine passenden Schlagzeilen in den letzten Tagen, abgerufen ${zeitText(n.stand)}`;
   }
 }

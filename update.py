@@ -26,6 +26,8 @@ URL_DISKUSSION = ("https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/"
 URL_AA = "https://www.auswaertiges-amt.de/opendata/travelwarning/223232"
 URL_NEWS = "https://www.primicias.ec/rss/sociedad.xml"
 URL_WETTER = "https://api.open-meteo.com/v1/forecast"
+URL_GOOGLE = "https://translate.googleapis.com/translate_a/single"
+URL_MYMEMORY = "https://api.mymemory.translated.net/get"
 
 WOCHEN = 80          # Länge der Niño-Zeitreihe
 NEWS_TAGE = 4        # ältere Schlagzeilen fallen weg
@@ -112,7 +114,7 @@ def lies_diskussion(markup):
     }
 
 
-def enso():
+def enso(alt=None):
     return {"reihe": lies_nino_reihe(hole(URL_NINO)), **lies_diskussion(hole(URL_DISKUSSION))}
 
 
@@ -129,7 +131,7 @@ def lies_aa(text):
     }
 
 
-def reisehinweis():
+def reisehinweis(alt=None):
     return lies_aa(hole(URL_AA))
 
 
@@ -148,8 +150,42 @@ def lies_news(text, stand):
     return sorted(treffer.values(), key=lambda n: n["zeit"], reverse=True)[:NEWS_MAX]
 
 
-def news():
-    return lies_news(hole(URL_NEWS), jetzt())
+GESPERRT = set()     # Übersetzungsdienste, die in diesem Lauf schon abgelehnt haben
+
+
+def uebersetze(text):
+    """Spanisch -> Englisch mit zwei kostenlosen Diensten ohne Key. None, wenn beide scheitern."""
+    if "google" not in GESPERRT:
+        try:
+            frage = urllib.parse.urlencode({"client": "gtx", "sl": "es", "tl": "en", "dt": "t", "q": text})
+            teile = json.loads(hole(f"{URL_GOOGLE}?{frage}", versuche=1))[0]
+            ergebnis = "".join(t[0] for t in teile if t and t[0]).strip()
+            if ergebnis:
+                return ergebnis
+        except Exception as fehler:
+            print(f"        Übersetzung Google: {type(fehler).__name__}: {fehler}")
+            GESPERRT.add("google")
+    if "mymemory" not in GESPERRT:
+        try:
+            frage = urllib.parse.urlencode({"q": text, "langpair": "es|en"})
+            antwort = json.loads(hole(f"{URL_MYMEMORY}?{frage}", versuche=1))
+            ergebnis = html.unescape(antwort["responseData"]["translatedText"] or "").strip()
+            if antwort.get("responseStatus") == 200 and ergebnis and "MYMEMORY WARNING" not in ergebnis.upper():
+                return ergebnis
+            print(f"        Übersetzung MyMemory: Status {antwort.get('responseStatus')}")
+        except Exception as fehler:
+            print(f"        Übersetzung MyMemory: {type(fehler).__name__}: {fehler}")
+        GESPERRT.add("mymemory")
+    return None
+
+
+def news(alt=None):
+    # Fertige Übersetzungen aus dem letzten Lauf wiederverwenden, nur neue Titel übersetzen
+    bekannt = {(n["link"], n["titel"]): n["titel_en"] for n in (alt or []) if n.get("titel_en")}
+    liste = lies_news(hole(URL_NEWS), jetzt())
+    for n in liste:
+        n["titel_en"] = bekannt.get((n["link"], n["titel"])) or uebersetze(n["titel"])
+    return liste
 
 
 def orte():
@@ -157,7 +193,7 @@ def orte():
     return json.loads(text[text.index("= [") + 2:text.rindex("]") + 1])
 
 
-def wetter():
+def wetter(alt=None):
     liste = orte()
     frage = urllib.parse.urlencode({
         "latitude": ",".join(str(o["lat"]) for o in liste),
@@ -187,7 +223,7 @@ def main():
     erfolge = 0
     for name, funktion in QUELLEN.items():
         try:
-            daten[name] = {"stand": jetzt().isoformat(), "daten": funktion()}
+            daten[name] = {"stand": jetzt().isoformat(), "daten": funktion((daten.get(name) or {}).get("daten"))}
             erfolge += 1
             print(f"ok      {name}")
         except Exception as fehler:
