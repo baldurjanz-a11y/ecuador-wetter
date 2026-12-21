@@ -35,7 +35,8 @@ NEWS_FILTER = re.compile(
     r"inamhi|lluvia|tormenta|inundaci|desborda|desla[vi]|aluvi[oó]n|v[ií]as?\b|"
     r"carretera|alerta|clima\b|pron[oó]stico|\bel ni[ñn]o|fen[oó]meno del ni[ñn]o", re.I)
 TAGESWERTE = ("temperature_2m_max,temperature_2m_min,precipitation_sum,"
-              "precipitation_hours,precipitation_probability_max,uv_index_max")
+              "precipitation_hours,precipitation_probability_max,uv_index_max,"
+              "shortwave_radiation_sum")
 
 
 def jetzt():
