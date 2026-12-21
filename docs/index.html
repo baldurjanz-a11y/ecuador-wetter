@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ecuador-Wetter</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2 27 12 11l5 7 4-6 9 15z' fill='%232f5d4a'/><path d='M8 3v6M16 3v9M24 3v5' stroke='%23257de0' stroke-width='3' stroke-linecap='round'/></svg>">
+<style>
+:root{
+  color-scheme:light;
+  --plane:#e9efec; --surface:#fff; --ink:#14261f; --ink2:#53645c; --line:#d5deda; --axis:#aebbb5;
+  --land:#2f5d4a; --land2:#7fa393; --sea:#bcd9e2;
+  --rain:#257de0; --rain-past:#93a9b8; --rain-trend:#84b9f3;
+  --n12:#d9541e; --n34:#6a4ce2; --warn:#dc3c3d; --warn-bg:#fbe9e7; --link:#1757ac;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --plane:#0f1714; --surface:#17211d; --ink:#e8efeb; --ink2:#9fb0a7; --line:#2a3832; --axis:#4a5b53;
+  --land:#4d8069; --land2:#2f4f42; --sea:#1d3b46;
+  --rain:#338ced; --rain-past:#5d7280; --rain-trend:#1f62b3;
+  --n12:#e76624; --n34:#9887ef; --warn:#f0706f; --warn-bg:#3a1f1d; --link:#84b9f3;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--rain);outline-offset:2px;border-radius:3px}
+h1{font-size:1.75rem;line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.25rem;line-height:1.25;margin:0;font-weight:700}
+h3{font-size:1.0625rem;margin:0;font-weight:700}
+p{margin:0}
+.leise{color:var(--ink2);font-size:.875rem}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between;margin-bottom:16px}
+button{font:inherit;font-size:.875rem;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:8px 14px;min-height:40px;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+.meldung{background:var(--warn-bg);border-left:4px solid var(--warn);padding:10px 14px;margin-bottom:16px}
+
+/* Querschnitt */
+#schnitt{background:var(--surface);margin:0 -16px;padding:16px 16px 14px}
+#schnitt .kopf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-bottom:6px}
+.zeile{display:grid;text-align:center;font-size:.8125rem;line-height:1.2}
+.zeile.orte{align-items:end}
+@media(max-width:480px){.zeile{font-size:.75rem}.zeile.orte span{font-size:.6875rem;letter-spacing:-.02em}}
+.zeile.orte{margin-top:6px;font-weight:600}
+.zeile.orte span{display:block;font-weight:400;color:var(--ink2);margin-top:2px;white-space:nowrap}
+.zeile.regionen{margin-top:8px}
+.zeile.regionen a{border-top:2px solid var(--land);margin:0 3px;padding-top:5px;font-weight:600;white-space:nowrap;display:flex;justify-content:center}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-family:inherit;font-size:12px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+svg text.stark{fill:var(--ink);font-weight:700;font-size:14px}
+
+.zwei{display:grid;gap:28px 40px;margin:28px 0 8px}
+@media(min-width:820px){.zwei{grid-template-columns:1fr 1fr}#schnitt{margin:0;padding:18px 20px 16px;border-radius:4px}}
+.zwei h2{margin-bottom:8px}
+.liste{list-style:none;margin:10px 0 0;padding:0}
+.liste li{padding:9px 0;border-top:1px solid var(--line);line-height:1.35}
+.liste time{display:block}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.knoepfe a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;background:var(--surface);border:1px solid var(--axis);border-radius:6px;font-size:.9rem;font-weight:600;text-decoration:none}
+.werte{display:flex;gap:28px;margin:12px 0 6px}
+.werte b{display:block;font-size:1.625rem;line-height:1.1;font-weight:700}
+.punkt{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+blockquote{margin:10px 0 0;padding-left:12px;border-left:3px solid var(--line);font-size:.9375rem}
+
+.region{margin-top:36px}
+.region>p{margin-top:2px}
+.ortsliste{display:grid;gap:12px;margin-top:12px}
+@media(min-width:820px){.ortsliste{grid-template-columns:repeat(auto-fit,minmax(460px,1fr))}}
+.ort{background:var(--surface);padding:14px 16px;border-radius:4px;min-width:0;position:relative}
+.ort .kopf{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.urteil{font-weight:700;white-space:nowrap}
+.urteil.alarm{color:var(--warn)}
+.fakten{display:flex;flex-wrap:wrap;gap:4px 18px;margin:4px 0 10px;font-size:.9375rem}
+.fakten b{font-weight:700}
+.balken rect.treffer{fill:transparent}
+.balken g:hover .mark,.balken g.an .mark{opacity:.72}
+.tipp{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:var(--surface);font-size:.8125rem;line-height:1.4;padding:7px 10px;border-radius:5px;width:max-content;max-width:210px}
+.legende{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font-size:.8125rem;color:var(--ink2)}
+.legende i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+details{margin-top:8px}
+summary{cursor:pointer;font-size:.875rem;font-weight:600;color:var(--link);padding:6px 0}
+.rollen{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.875rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:5px 8px;border-top:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{border:0;color:var(--ink2);font-weight:600}
+tr.trend td{color:var(--ink2)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--axis);font-size:.875rem;color:var(--ink2);max-width:74ch}
+footer p+p{margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Ecuador-Wetter</h1><p class="leise" id="quelle" role="status">Wetter wird geladen …</p></div>
+    <button id="neu" type="button">Neu laden</button>
+  </header>
+  <div class="meldung" id="fehler" hidden></div>
+
+  <section id="schnitt" aria-labelledby="t-schnitt" hidden>
+    <div class="kopf"><h2 id="t-schnitt">Regen in mm, nächste 3 Tage</h2><p class="leise">Schnitt von West nach Ost, nicht maßstäblich</p></div>
+    <div id="schnitt-bild"></div>
+    <div class="zeile orte" id="schnitt-orte"></div>
+    <div class="zeile regionen" id="schnitt-regionen"></div>
+  </section>
+
+  <div class="zwei">
+    <section aria-labelledby="t-warn">
+      <h2 id="t-warn">Warnungen und Straßen</h2>
+      <div class="knoepfe">
+        <a href="https://www.ecu911.gob.ec/consulta-de-vias/">Straßensperrungen (ECU 911)</a>
+        <a href="https://servicios.inamhi.gob.ec/pronostico/">Wetterdienst Inamhi</a>
+        <a href="https://www.auswaertiges-amt.de/de/reiseundsicherheit/ecuadorsicherheit-223232">Auswärtiges Amt</a>
+      </div>
+      <ul class="liste" id="news"></ul>
+      <p class="leise" id="news-stand"></p>
+      <p id="aa" style="margin-top:14px"></p>
+      <p class="leise" id="aa-stand"></p>
+    </section>
+    <section aria-labelledby="t-enso">
+      <h2 id="t-enso">El Niño</h2>
+      <p id="enso-status"></p>
+      <div class="werte" id="enso-werte"></div>
+      <div class="ort" style="padding:12px 12px 8px"><div id="enso-bild"></div></div>
+      <blockquote lang="en" id="enso-text"></blockquote>
+      <p class="leise" id="enso-stand" style="margin-top:8px"></p>
+    </section>
+  </div>
+
+  <div id="regionen"></div>
+
+  <footer>
+    <p><b>So liest du die Werte.</b> Das Urteil richtet sich nach dem nassesten der nächsten 3 Tage: unter 1 mm trocken, unter 5 mm leichte Schauer, unter 20 mm nass, ab 20 mm Starkregen. Die Schwellen sind selbst gewählt, keine amtlichen Warnstufen.</p>
+    <p>Alle Regenmengen stammen aus Wettermodellen, auch die vergangenen Tage. Örtliche Gewitter und Hanglagen treffen sie oft schlecht. Ab dem 8. Tag zeigt die Vorhersage nur noch einen Trend. Vor Fahrten zählen Inamhi und ECU 911.</p>
+    <p>Daten: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), <a href="https://www.cpc.ncep.noaa.gov/">NOAA Climate Prediction Center</a>, <a href="https://www.auswaertiges-amt.de/">Auswärtiges Amt</a>, Schlagzeilen von <a href="https://www.primicias.ec/">Primicias</a>.</p>
+  </footer>
+</main>
+
+<script src="orte.js"></script>
+<script src="data.js"></script>
+<script>
+"use strict";
+const ORTE = window.ORTE, DATEN = window.DATEN || {};
+const REGIONEN = {galapagos:"Galápagos", kueste:"Küste", anden:"Anden", amazonas:"Amazonas"};
+const FOLGE = Object.keys(REGIONEN);
+const ALARM = 20, TREND_AB = 7, ZURUECK = 7, SPEICHER = "ecuador-wetter-1";
+const TAGESWERTE = "temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_hours,precipitation_probability_max,uv_index_max";
+
+const $ = id => document.getElementById(id);
+const zahl = (x, n = 0) => x == null ? "–" : x.toLocaleString("de-DE", {minimumFractionDigits:n, maximumFractionDigits:n});
+const mm = x => x == null ? "–" : zahl(x, x > 0 && x < 1 ? 1 : 0) + " mm";
+const summe = a => a.reduce((s, x) => s + (x || 0), 0);
+const vorz = x => (x > 0 ? "+" : x < 0 ? "−" : "") + zahl(Math.abs(x), 1);
+const tagText = (iso, o = {weekday:"short", day:"numeric", month:"numeric"}) => new Date(iso + "T12:00:00Z").toLocaleDateString("de-DE", {...o, timeZone:"UTC"});
+const zeitText = t => new Date(t).toLocaleString("de-DE", {day:"numeric", month:"numeric", hour:"2-digit", minute:"2-digit"}) + " Uhr";
+
+function el(tag, attr = {}, ...kinder) {           // HTML-Element, Text immer als Text
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attr)) k === "class" ? e.className = v : e.setAttribute(k, v);
+  e.append(...kinder); return e;
+}
+function sv(tag, attr = {}, text) {                // SVG-Element
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attr)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text; return e;
+}
+// Säule mit runder Datenseite; hoch = von der Grundlinie nach oben, sonst hängend
+function saeule(x, y0, b, h, hoch) {
+  const r = Math.min(4, b / 2, h), s = hoch ? -1 : 1;
+  return `M${x} ${y0}v${s * (h - r)}q0 ${s * r} ${r} ${s * r}h${b - 2 * r}q${r} 0 ${r} ${-s * r}v${-s * (h - r)}z`;
+}
+
+/* ---------- Wetterdaten ---------- */
+async function json(url) {
+  const a = await fetch(url, {signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined});
+  const d = await a.json();
+  if (!a.ok || d.error) throw new Error(d.reason || "HTTP " + a.status);
+  return Array.isArray(d) ? d : [d];
+}
+async function holeLive() {
+  const liste = f => ORTE.map(f).join(",");
+  const w = await json(`https://api.open-meteo.com/v1/forecast?latitude=${liste(o => o.lat)}&longitude=${liste(o => o.lon)}&elevation=${liste(o => o.hoehe)}&daily=${TAGESWERTE}&current=temperature_2m,precipitation&timezone=auto&past_days=14&forecast_days=16`);
+  if (w.length !== ORTE.length) throw new Error("Antwort unvollständig");
+  let meer = {};
+  const nass = ORTE.filter(o => o.meer);
+  if (nass.length) try {                            // Meer ist Zugabe, darf fehlen
+    const m = await json(`https://marine-api.open-meteo.com/v1/marine?latitude=${nass.map(o => o.meer[0])}&longitude=${nass.map(o => o.meer[1])}&current=sea_surface_temperature,wave_height&timezone=auto`);
+    nass.forEach((o, i) => meer[o.name] = {temp: m[i].current.sea_surface_temperature, welle: m[i].current.wave_height});
+  } catch (e) { console.warn("Meer:", e.message); }
+  return {zeit: new Date().toISOString(), orte: ORTE.map(o => o.name), antwort: w, meer};
+}
+const lesen = () => { try { return JSON.parse(localStorage.getItem(SPEICHER)); } catch { return null; } };
+const merken = d => { try { localStorage.setItem(SPEICHER, JSON.stringify(d)); } catch {} };
+
+// Rohantwort je Ort auf "heute" ausrichten. null, wenn der Stand zu alt ist.
+function ausrichten(satz) {
+  if (!satz || satz.orte.join() !== ORTE.map(o => o.name).join()) return null;
+  const aus = ORTE.map((o, i) => {
+    const a = satz.antwort[i], d = a.daily;
+    const heute = new Date(Date.now() + a.utc_offset_seconds * 1000).toISOString().slice(0, 10);
+    const h = d.time.indexOf(heute);
+    if (h < 0) return null;
+    const tage = d.time.map((t, j) => ({t, nr: j - h, regen: d.precipitation_sum[j], std: d.precipitation_hours[j],
+      prob: d.precipitation_probability_max[j], max: d.temperature_2m_max[j], min: d.temperature_2m_min[j], uv: d.uv_index_max[j]}));
+    const n3 = tage.filter(x => x.nr >= 0 && x.nr < 3), v14 = tage.filter(x => x.nr >= -14 && x.nr < 0);
+    return {...o, tage, heute: tage[h], jetzt: a.current && a.current.temperature_2m, meerwert: satz.meer && satz.meer[o.name],
+      regen3: summe(n3.map(x => x.regen)), spitze: Math.max(...n3.map(x => x.regen || 0)), regen14: summe(v14.map(x => x.regen)), tage14: v14.length};
+  });
+  return aus.some(x => !x) ? null : aus;
+}
+function urteil(s) { return s < 1 ? "trocken" : s < 5 ? "leichte Schauer" : s < ALARM ? "nass" : "Starkregen"; }
+
+/* ---------- Querschnitt ---------- */
+function maleSchnitt(orte) {
+  $("schnitt").hidden = false;                      // vor dem Messen sichtbar machen
+  const reihe = [...orte].sort((a, b) => FOLGE.indexOf(a.region) - FOLGE.indexOf(b.region) || a.lon - b.lon);
+  const box = $("schnitt-bild"), W = box.clientWidth, n = reihe.length, sw = W / n;
+  const RH = 118, LH = 112, H = RH + LH, see = H - 16;
+  const x = i => (i + .5) * sw, y = m => see - Math.max(m, 0) / 5600 * (LH - 16);
+  const s = sv("svg", {viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": "Regensumme der nächsten 3 Tage: " + reihe.map(o => `${o.name} ${mm(o.regen3)}`).join(", ")});
+  s.append(sv("rect", {x: 0, y: see - 5, width: W, height: H - see + 5, fill: "var(--sea)"}));
+  // Geländelinie: Orte in echter Höhe, dazwischen schematische Gipfel und Meer
+  const p = [[0, reihe[0].region === "galapagos" ? -300 : 0]];
+  reihe.forEach((o, i) => {
+    const v = reihe[i - 1];
+    if (v) {
+      const a = x(i - 1), r = v.region + ">" + o.region, m = f => a + f * sw;
+      if (v.region === "galapagos" && o.region !== "galapagos") p.push([m(.36), -300], [m(.68), -300]);
+      else if (r === "kueste>anden") p.push([m(.4), 250], [m(.76), 4100]);
+      else if (r === "anden>anden") p.push([m(.5), Math.max(v.hoehe, o.hoehe) + 2100]);
+      else if (r === "anden>amazonas") p.push([m(.3), Math.max(3600, v.hoehe + 1200)], [m(.72), 900]);
+    }
+    if (o.region === "galapagos") p.push([x(i) - sw * .34, -300], [x(i) - sw * .12, 700]);
+    p.push([x(i), o.hoehe]);
+  });
+  p.push([W, reihe[n - 1].region === "amazonas" ? 280 : 0]);
+  const yy = m => m < 0 ? H : y(m) - 5;
+  const linie = f => p.map(([a, b], i) => (i ? "L" : "M") + a.toFixed(1) + " " + f(b).toFixed(1)).join("");
+  s.append(sv("path", {d: linie(m => m < 0 ? H : yy(m * 1.22 + 250)) + `L${W} ${H}L0 ${H}z`, fill: "var(--land2)", "stroke-linejoin": "round"}));
+  s.append(sv("path", {d: linie(yy) + `L${W} ${H}L0 ${H}z`, fill: "var(--land)", stroke: "var(--land)", "stroke-width": 2, "stroke-linejoin": "round"}));
+  const top = Math.max(30, ...reihe.map(o => o.regen3)), b = Math.min(24, sw * .42);
+  s.append(sv("path", {d: `M0 .5H${W}`, stroke: "var(--axis)"}));
+  reihe.forEach((o, i) => {
+    const h = Math.max(o.regen3 >= .5 ? 3 : 0, o.regen3 / top * (RH - 30));
+    if (h) s.append(sv("path", {d: saeule(x(i) - b / 2, 1, b, h, false), fill: "var(--rain)"}));
+    s.append(sv("text", {x: x(i), y: h + 17, "text-anchor": "middle", class: "stark"}, zahl(o.regen3)));
+    s.append(sv("circle", {cx: x(i), cy: yy(o.hoehe), r: 5, fill: "var(--ink)", stroke: "var(--surface)", "stroke-width": 2}));
+  });
+  box.replaceChildren(s);
+  const sp = `repeat(${n},minmax(0,1fr))`;
+  $("schnitt-orte").style.gridTemplateColumns = $("schnitt-regionen").style.gridTemplateColumns = sp;
+  $("schnitt-orte").replaceChildren(...reihe.map(o => el("div", {}, o.name, el("span", {}, zahl(o.hoehe) + " m"))));
+  $("schnitt-regionen").replaceChildren(...FOLGE.map(r => [r, reihe.filter(o => o.region === r).length]).filter(([, k]) => k)
+    .map(([r, k]) => el("a", {href: "#" + r, style: `grid-column:span ${k}`}, REGIONEN[r])));
+}
+
+/* ---------- Orte ---------- */
+function maleBalken(o, top, W) {
+  const tage = o.tage.filter(t => t.nr >= -ZURUECK), L = 26, H = 118, u = 96, sw = (W - L) / tage.length, b = Math.min(24, Math.max(3, sw - 2));
+  const y = v => u - v / top * (u - 14);
+  const s = sv("svg", {viewBox: `0 0 ${W} ${H}`, height: H, class: "balken", role: "img", "aria-label": `Regen pro Tag in ${o.name}, Werte in der Tabelle darunter`});
+  const schritt = top > 60 ? 40 : 20;
+  for (let v = 0; v <= top; v += schritt) {
+    if (v !== ALARM) s.append(sv("path", {d: `M${L} ${y(v)}H${W}`, stroke: v ? "var(--line)" : "var(--axis)"}));
+    if (v !== ALARM || schritt === 20) s.append(sv("text", {x: L - 6, y: y(v) + 4, "text-anchor": "end"}, v));
+  }
+  s.append(sv("path", {d: `M${L} ${y(ALARM)}H${W}`, stroke: "var(--ink2)", "stroke-width": 1.5, "stroke-dasharray": "6 4"}));
+  tage.forEach((t, i) => {
+    const g = sv("g"), x = L + i * sw, h = u - y(t.regen || 0);
+    g.append(sv("rect", {class: "treffer", x, y: 0, width: sw, height: H}));
+    if (h > .4) g.append(sv("path", {class: "mark", d: saeule(x + (sw - b) / 2, u, b, h, true), fill: t.nr < 0 ? "var(--rain-past)" : t.nr < TREND_AB ? "var(--rain)" : "var(--rain-trend)"}));
+    if (t.nr === 0) s.append(sv("text", {x: x + sw / 2, y: H - 5, "text-anchor": "middle", style: "fill:var(--ink);font-weight:700"}, "heute"));
+    else if (t.nr === -ZURUECK || t.nr === TREND_AB || t.nr === 14) s.append(sv("text", {x: x + (t.nr < 0 ? 0 : sw / 2), y: H - 5, "text-anchor": t.nr < 0 ? "start" : "middle"}, tagText(t.t, {day:"numeric", month:"numeric"})));
+    g.dataset.nr = i; s.append(g);
+  });
+  return {s, tage, L, sw};
+}
+function tippe(karte, bild, W) {                    // Tooltip für Maus und Finger
+  const tipp = el("div", {class: "tipp", hidden: ""}); karte.append(tipp);
+  const zeige = e => {
+    const r = bild.s.getBoundingClientRect(), i = Math.floor((e.clientX - r.left - bild.L) / bild.sw), t = bild.tage[i];
+    if (!t) return weg();
+    bild.s.querySelectorAll("g").forEach(g => g.classList.toggle("an", +g.dataset.nr === i));
+    tipp.replaceChildren(el("b", {}, tagText(t.t)), el("br"), `${mm(t.regen)} in ${zahl(t.std)} Stunden`, el("br"),
+      `${zahl(t.min)} bis ${zahl(t.max)} °C`, ...(t.nr >= 0 && t.prob != null ? [el("br"), `Regenrisiko ${zahl(t.prob)} %`] : []));
+    tipp.hidden = false;
+    const k = karte.getBoundingClientRect(), m = r.left - k.left + bild.L + (i + .5) * bild.sw;
+    tipp.style.left = Math.max(4, Math.min(k.width - tipp.offsetWidth - 4, m - tipp.offsetWidth / 2)) + "px";
+    tipp.style.top = r.top - k.top - tipp.offsetHeight - 4 + "px";
+  };
+  const weg = () => { tipp.hidden = true; bild.s.querySelectorAll(".an").forEach(g => g.classList.remove("an")); };
+  bild.s.addEventListener("pointermove", zeige); bild.s.addEventListener("pointerdown", zeige); bild.s.addEventListener("pointerleave", weg);
+}
+function tabelle(o) {
+  const kopf = ["Tag", "Regen", "Stunden", "Risiko", "Temperatur", "UV"];
+  return el("details", {}, el("summary", {}, "Alle 16 Tage als Tabelle"), el("div", {class: "rollen"}, el("table", {},
+    el("thead", {}, el("tr", {}, ...kopf.map(k => el("th", {scope: "col"}, k)))),
+    el("tbody", {}, ...o.tage.filter(t => t.nr >= 0).map(t => el("tr", t.nr >= TREND_AB ? {class: "trend"} : {},
+      ...[tagText(t.t), mm(t.regen), zahl(t.std), t.prob == null ? "–" : zahl(t.prob) + " %", `${zahl(t.min)} bis ${zahl(t.max)} °C`, zahl(t.uv)].map(w => el("td", {}, w))))))));
+}
+function maleOrte(orte) {
+  const offen = new Set([...document.querySelectorAll("details[open]")].map(d => d.closest(".ort").dataset.ort));
+  const alle = orte.flatMap(o => o.tage.filter(t => t.nr >= -ZURUECK).map(t => t.regen || 0));
+  const top = Math.max(30, Math.ceil(Math.max(...alle) / 10) * 10);   // gleiche Skala für alle Orte
+  const ziel = $("regionen"); ziel.replaceChildren();
+  FOLGE.forEach(r => {
+    const hier = orte.filter(o => o.region === r); if (!hier.length) return;
+    const w = hier.map(o => o.regen3), lo = Math.min(...w), hi = Math.max(...w);
+    const text = hier.length === 1 || zahl(lo) === zahl(hi) ? `${mm(hi)} Regen in den nächsten 3 Tagen` :
+      `${zahl(lo)} bis ${zahl(hi)} mm Regen in den nächsten 3 Tagen, am meisten in ${hier.find(o => o.regen3 === hi).name}`;
+    const liste = el("div", {class: "ortsliste"});
+    ziel.append(el("section", {class: "region", id: r}, el("h2", {}, REGIONEN[r]), el("p", {class: "leise"}, text), liste));
+    hier.map(o => {
+      const alarm = o.spitze >= ALARM, f = (a, b) => el("span", {}, a + " ", el("b", {}, b));
+      const karte = el("article", {class: "ort", "data-ort": o.name},
+        el("div", {class: "kopf"}, el("h3", {}, o.name), el("span", {class: "urteil" + (alarm ? " alarm" : "")}, (alarm ? "⚠ " : "") + urteil(o.spitze))),
+        el("div", {class: "fakten"}, f("Heute", `${zahl(o.heute.min)} bis ${zahl(o.heute.max)} °C`), f("UV", zahl(o.heute.uv)),
+          f(`Letzte ${o.tage14} Tage`, mm(o.regen14)),
+          ...(o.meerwert && o.meerwert.temp != null ? [f("Meer", zahl(o.meerwert.temp) + " °C"), f("Wellen", zahl(o.meerwert.welle, 1) + " m")] : [])));
+      liste.append(karte);
+      return [o, karte];
+    }).forEach(([o, karte]) => {                    // erst alle Karten einhängen, dann messen
+      const W = karte.clientWidth - 32, bild = maleBalken(o, top, W);
+      const d = tabelle(o); d.open = offen.has(o.name);
+      karte.append(bild.s, d); tippe(karte, bild, W);
+    });
+  });
+  const i = c => el("i", {style: `background:var(${c})`});
+  ziel.prepend(el("div", {class: "legende", style: "margin-top:32px"}, el("span", {}, el("b", {}, "Regen in mm pro Tag")),
+    el("span", {}, i("--rain-past"), "vergangene Tage"), el("span", {}, i("--rain"), "Vorhersage"), el("span", {}, i("--rain-trend"), "nur Trend"),
+    el("span", {}, "gestrichelt: Starkregen ab 20 mm")));
+}
+
+/* ---------- El Niño und Warnungen ---------- */
+function maleEnso() {
+  const q = DATEN.enso;
+  if (!q) { $("enso-status").textContent = "Noch keine Daten. Starte den Workflow „Daten aktualisieren“ auf GitHub."; return; }
+  const d = q.daten, S = {"El Niño Advisory":"El Niño ist aktiv.", "El Niño Watch":"El Niño könnte sich in den nächsten Monaten bilden.", "Final El Niño Advisory":"El Niño ist beendet.",
+    "La Niña Advisory":"La Niña ist aktiv.", "La Niña Watch":"La Niña könnte sich in den nächsten Monaten bilden.", "Final La Niña Advisory":"La Niña ist beendet.", "Not Active":"Weder El Niño noch La Niña ist aktiv."};
+  $("enso-status").append(el("b", {}, S[d.status] || "Status:"), ` NOAA-Warnstufe: ${d.status}.`);
+  const r = d.reihe, z = r[r.length - 1], v = r[r.length - 5];
+  const wert = (farbe, name, a, b) => el("div", {}, el("b", {}, vorz(a) + " °C"), el("span", {class: "punkt", style: `background:var(${farbe})`}), name, el("div", {class: "leise"}, `vor 4 Wochen ${vorz(b)}`));
+  $("enso-werte").replaceChildren(wert("--n12", "Niño 1+2, vor Ecuador", z[1], v[1]), wert("--n34", "Niño 3.4, Zentralpazifik", z[2], v[2]));
+  const box = $("enso-bild"), W = box.clientWidth, H = 170, L = 24, R = 8, o = 10, u = H - 22;
+  const w = r.flatMap(x => [x[1], x[2]]), lo = Math.floor(Math.min(0, ...w)), hi = Math.ceil(Math.max(1, ...w));
+  const x = i => L + i / (r.length - 1) * (W - L - R), y = t => u - (t - lo) / (hi - lo) * (u - o);
+  const s = sv("svg", {viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": `Wöchentliche Abweichung der Meerestemperatur seit ${tagText(r[0][0], {month:"long", year:"numeric"})}. Niño 1+2 zuletzt ${vorz(z[1])} Grad, Niño 3.4 zuletzt ${vorz(z[2])} Grad.`});
+  for (let t = Math.ceil(lo / 2) * 2; t <= hi; t += 2) s.append(sv("path", {d: `M${L} ${y(t)}H${W - R}`, stroke: t ? "var(--line)" : "var(--axis)"}), sv("text", {x: L - 6, y: y(t) + 4, "text-anchor": "end"}, t > 0 ? "+" + t : t < 0 ? "−" + -t : 0));
+  let letzter = -99;
+  r.forEach(([t], i) => { const m = t.slice(0, 7); if (i && m !== r[i - 1][0].slice(0, 7) && ["01","04","07","10"].includes(m.slice(5)) && x(i) - letzter > 48 && x(i) < W - 24) { letzter = x(i); s.append(sv("text", {x: x(i), y: H - 4, "text-anchor": "middle"}, tagText(t, {month:"short"}).replace(".", "") + (m.endsWith("01") ? " " + m.slice(0, 4) : ""))); } });
+  [[2, "--n34"], [1, "--n12"]].forEach(([k, f]) => {
+    s.append(sv("path", {d: r.map((p, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p[k]).toFixed(1)).join(""), fill: "none", stroke: `var(${f})`, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"}));
+    s.append(sv("circle", {cx: x(r.length - 1), cy: y(z[k]), r: 5, fill: `var(${f})`, stroke: "var(--surface)", "stroke-width": 2}));
+  });
+  const kreuz = sv("path", {stroke: "var(--ink2)", visibility: "hidden"}); s.append(kreuz);
+  box.replaceChildren(s);
+  const karte = box.parentElement; karte.querySelector(".tipp")?.remove();
+  const tipp = el("div", {class: "tipp", hidden: ""}); karte.append(tipp);
+  const zeige = e => {
+    const b = s.getBoundingClientRect(), i = Math.max(0, Math.min(r.length - 1, Math.round((e.clientX - b.left - L) / (W - L - R) * (r.length - 1))));
+    kreuz.setAttribute("d", `M${x(i)} ${o}V${u}`); kreuz.setAttribute("visibility", "visible");
+    tipp.replaceChildren(el("b", {}, "Woche um " + tagText(r[i][0], {day:"numeric", month:"numeric", year:"numeric"})), el("br"), `Niño 1+2: ${vorz(r[i][1])} °C`, el("br"), `Niño 3.4: ${vorz(r[i][2])} °C`);
+    tipp.hidden = false; tipp.style.top = "8px";
+    tipp.style.left = (x(i) + 12 > karte.clientWidth / 2 ? x(i) - tipp.offsetWidth - 2 : x(i) + 26) + "px";
+  };
+  s.addEventListener("pointermove", zeige); s.addEventListener("pointerdown", zeige);
+  s.addEventListener("pointerleave", () => { tipp.hidden = true; kreuz.setAttribute("visibility", "hidden"); });
+  $("enso-text").textContent = d.synopsis;
+  $("enso-stand").textContent = `Abweichung der Meerestemperatur, relativ zu den gesamten Tropen. Messwoche um ${tagText(z[0], {day:"numeric", month:"numeric"})}` +
+    (d.ausgabe ? `, NOAA-Bericht vom ${tagText(d.ausgabe, {day:"numeric", month:"numeric", year:"numeric"})}` : "") + (d.naechste ? `, nächster am ${tagText(d.naechste, {day:"numeric", month:"numeric", year:"numeric"})}` : "") + ".";
+}
+function maleWarnungen() {
+  const a = DATEN.reisehinweis, n = DATEN.news;
+  if (a) {
+    const d = a.daten;
+    $("aa").append(el(d.warnung || d.teilwarnung ? "b" : "span", {}, d.warnung ? "⚠ Das Auswärtige Amt warnt vor Reisen nach Ecuador." : d.teilwarnung ? "⚠ Das Auswärtige Amt warnt vor Reisen in Teile Ecuadors." : "Das Auswärtige Amt hat derzeit keine Reisewarnung ausgesprochen."),
+      d.warnung || d.teilwarnung ? "" : " Von einzelnen Gebieten kann es trotzdem abraten, lies die Seite vor der Reise.");
+    $("aa-stand").textContent = `Hinweis geändert am ${zeitText(d.geaendert)}${d.aenderung ? ": " + d.aenderung : ""}. Geprüft ${zeitText(a.stand)}.`;
+  } else $("aa").textContent = "Reisehinweis noch nicht abgerufen.";
+  if (n) {
+    $("news").replaceChildren(...n.daten.map(x => el("li", {}, el("time", {class: "leise", datetime: x.zeit}, zeitText(x.zeit)), el("a", {href: /^https:\/\//.test(x.link) ? x.link : "#", lang: "es"}, x.titel))));
+    $("news-stand").textContent = n.daten.length ? `Schlagzeilen abgerufen ${zeitText(n.stand)}` : `Keine passenden Schlagzeilen in den letzten Tagen, abgerufen ${zeitText(n.stand)}`;
+  }
+}
+
+/* ---------- Ablauf ---------- */
+let aktuell = null;
+function zeichne() { if (aktuell) { maleSchnitt(aktuell); maleOrte(aktuell); } }
+function nimm(satz, text) {
+  const o = ausrichten(satz); if (!o) return false;
+  aktuell = o; $("quelle").textContent = text; zeichne(); return true;
+}
+async function lade(erzwingen) {
+  const k = $("neu"), f = $("fehler"), alt = lesen(), res = DATEN.wetter && {zeit: DATEN.wetter.stand, ...DATEN.wetter.daten};
+  f.hidden = true;
+  if (!erzwingen && alt && Date.now() - new Date(alt.zeit) < 36e5 && nimm(alt, "Wetter von " + zeitText(alt.zeit))) return;
+  k.disabled = true; k.textContent = "Lädt …";
+  try {
+    const d = await holeLive(); merken(d);
+    if (!nimm(d, "Wetter von " + zeitText(d.zeit))) throw new Error("Antwort ohne heutigen Tag");
+  } catch (e) {
+    console.warn("Wetter:", e.message);
+    const stand = [alt, res].filter(Boolean).sort((a, b) => new Date(b.zeit) - new Date(a.zeit)).find(s => nimm(s, "Gespeichertes Wetter von " + zeitText(s.zeit)));
+    f.textContent = stand ? "Open-Meteo ist gerade nicht erreichbar. Du siehst den letzten gespeicherten Stand." :
+      "Open-Meteo ist gerade nicht erreichbar, und es ist kein Wetter gespeichert. Prüfe die Verbindung und lade neu. El Niño und Warnungen unten funktionieren trotzdem.";
+    if (!stand) $("quelle").textContent = "Kein Wetter geladen";
+    f.hidden = false;
+  }
+  k.disabled = false; k.textContent = "Neu laden";
+}
+maleWarnungen(); maleEnso(); lade(false);
+$("neu").addEventListener("click", () => lade(true));
+let breite = innerWidth, t;
+addEventListener("resize", () => { if (innerWidth === breite) return; breite = innerWidth; clearTimeout(t); t = setTimeout(() => { $("enso-status").replaceChildren(); maleEnso(); zeichne(); }, 150); });
+</script>
+</body>
+</html>
