@@ -1,6 +1,6 @@
 window.DATEN = {
  "enso": {
-  "stand": "2026-12-21T22:53:20+00:00",
+  "stand": "2026-12-22T00:30:04+00:00",
   "daten": {
    "reihe": [
     [
@@ -411,7 +411,7 @@ window.DATEN = {
   }
  },
  "reisehinweis": {
-  "stand": "2026-12-21T22:53:20+00:00",
+  "stand": "2026-12-22T00:30:05+00:00",
   "daten": {
    "geaendert": "2026-12-14T13:35:49+00:00",
    "warnung": false,
@@ -420,7 +420,7 @@ window.DATEN = {
   }
  },
  "news": {
-  "stand": "2026-12-21T22:53:21+00:00",
+  "stand": "2026-12-22T00:30:05+00:00",
   "daten": [
    {
     "titel": "Tras mortales aluviones, San Vicente sigue cubierto de lodo: \"Todo está tapado y sucio\"",
@@ -442,9 +442,9 @@ window.DATEN = {
    }
   ]
  },
- "lauf": "2026-12-21T22:53:26+00:00",
+ "lauf": "2026-12-22T00:30:17+00:00",
  "wetter": {
-  "stand": "2026-12-21T22:53:25+00:00",
+  "stand": "2026-12-22T00:30:06+00:00",
   "daten": {
    "orte": [
     "Puerto Ayora",
@@ -461,7 +461,7 @@ window.DATEN = {
     {
      "latitude": -0.73813707,
      "longitude": -90.28259,
-     "generationtime_ms": 3.6607980728149414,
+     "generationtime_ms": 5898.310303688049,
      "utc_offset_seconds": -21600,
      "timezone": "Pacific/Galapagos",
      "timezone_abbreviation": "GMT-6",
@@ -473,10 +473,10 @@ window.DATEN = {
       "precipitation": "mm"
      },
      "current": {
-      "time": "2026-12-21T16:45",
+      "time": "2026-12-21T18:30",
       "interval": 900,
-      "temperature_2m": 30.4,
-      "precipitation": 0.03
+      "temperature_2m": 28.4,
+      "precipitation": 0.05
      },
      "daily_units": {
       "time": "iso8601",
@@ -551,7 +551,7 @@ window.DATEN = {
        30.9,
        30.8,
        30.3,
-       28.7
+       29.0
       ],
       "temperature_2m_min": [
        25.3,
@@ -615,7 +615,7 @@ window.DATEN = {
        2.9,
        2.5,
        11.3,
-       2.55
+       3.45
       ],
       "precipitation_hours": [
        7.0,
@@ -664,22 +664,22 @@ window.DATEN = {
        100,
        86,
        47,
-       62,
-       67,
-       80,
-       87,
+       65,
+       71,
        75,
-       76,
-       47,
-       57,
-       52,
-       58,
        84,
+       86,
+       70,
+       57,
        68,
-       78,
-       79,
+       59,
+       64,
+       60,
+       70,
+       72,
+       67,
        69,
-       43
+       44
       ],
       "uv_index_max": [
        7.95,
@@ -697,21 +697,21 @@ window.DATEN = {
        8.8,
        8.5,
        8.5,
-       7.9,
-       7.25,
+       7.55,
+       7.95,
+       8.45,
        8.7,
-       8.3,
-       8.3,
-       8.95,
-       8.95,
        8.05,
-       7.7,
-       7.6,
-       8.65,
+       8.95,
+       8.95,
+       8.45,
+       8.25,
+       7.85,
+       8.7,
        8.8,
-       8.9,
-       7.9,
-       7.2
+       8.4,
+       8.65,
+       7.1
       ],
       "shortwave_radiation_sum": [
        18.96,
@@ -743,14 +743,14 @@ window.DATEN = {
        22.01,
        20.82,
        20.09,
-       20.23
+       19.31
       ]
      }
     },
     {
      "latitude": -0.9490334,
      "longitude": -80.72385,
-     "generationtime_ms": 2.305150032043457,
+     "generationtime_ms": 3418.5367822647095,
      "utc_offset_seconds": -18000,
      "timezone": "America/Guayaquil",
      "timezone_abbreviation": "GMT-5",
@@ -763,10 +763,10 @@ window.DATEN = {
       "precipitation": "mm"
      },
      "current": {
-      "time": "2026-12-21T17:45",
+      "time": "2026-12-21T19:30",
       "interval": 900,
-      "temperature_2m": 27.6,
-      "precipitation": 0.52
+      "temperature_2m": 26.4,
+      "precipitation": 0.4
      },
      "daily_units": {
       "time": "iso8601",
@@ -841,7 +841,7 @@ window.DATEN = {
        30.5,
        30.7,
        30.6,
-       29.9
+       29.1
       ],
       "temperature_2m_min": [
        24.8,
@@ -905,7 +905,7 @@ window.DATEN = {
        0.6,
        0.8,
        6.4,
-       19.8
+       20.1
       ],
       "precipitation_hours": [
        1.0,
@@ -956,19 +956,19 @@ window.DATEN = {
        99,
        100,
        100,
-       86,
-       97,
-       98,
+       80,
+       100,
+       100,
+       73,
+       90,
        94,
-       80,
-       95,
-       91,
-       95,
-       97,
-       80,
-       79,
-       96,
-       77,
+       87,
+       94,
+       93,
+       86,
+       88,
+       87,
+       81,
        85
       ],
       "uv_index_max": [
@@ -987,21 +987,21 @@ window.DATEN = {
        8.3,
        7.75,
        8.5,
-       7.15,
-       8.65,
-       8.5,
-       6.0,
-       7.8,
+       8.35,
+       8.75,
+       7.2,
+       8.45,
+       8.05,
        8.65,
        8.15,
-       7.9,
-       8.3,
-       7.05,
-       8.15,
-       7.15,
-       7.7,
+       8.05,
+       7.0,
+       8.0,
        8.25,
-       7.9
+       6.35,
+       7.95,
+       8.1,
+       6.6
       ],
       "shortwave_radiation_sum": [
        21.7,
@@ -1033,14 +1033,14 @@ window.DATEN = {
        21.72,
        21.24,
        18.94,
-       22.11
+       12.74
       ]
      }
     },
     {
      "latitude": -1.5817224,
      "longitude": -80.80032,
-     "generationtime_ms": 1.8938779830932617,
+     "generationtime_ms": 8.509278297424316,
      "utc_offset_seconds": -18000,
      "timezone": "America/Guayaquil",
      "timezone_abbreviation": "GMT-5",
@@ -1053,10 +1053,10 @@ window.DATEN = {
       "precipitation": "mm"
      },
      "current": {
-      "time": "2026-12-21T17:45",
+      "time": "2026-12-21T19:30",
       "interval": 900,
-      "temperature_2m": 27.0,
-      "precipitation": 0.23
+      "temperature_2m": 25.8,
+      "precipitation": 0.2
      },
      "daily_units": {
       "time": "iso8601",
@@ -1131,7 +1131,7 @@ window.DATEN = {
        30.2,
        30.8,
        30.7,
-       29.6
+       27.1
       ],
       "temperature_2m_min": [
        24.1,
@@ -1195,7 +1195,7 @@ window.DATEN = {
        3.0,
        1.2,
        4.8,
-       12.75
+       14.7
       ],
       "precipitation_hours": [
        1.0,
@@ -1227,7 +1227,7 @@ window.DATEN = {
        18.0,
        12.0,
        16.0,
-       8.0
+       14.0
       ],
       "precipitation_probability_max": [
        30,
@@ -1245,20 +1245,20 @@ window.DATEN = {
        88,
        98,
        100,
-       99,
-       65,
+       100,
+       62,
+       84,
+       92,
+       86,
        85,
-       92,
-       87,
-       81,
-       92,
-       89,
        91,
-       95,
+       90,
+       89,
+       96,
+       96,
+       87,
+       97,
        80,
-       81,
-       83,
-       79,
        74
       ],
       "uv_index_max": [
@@ -1277,21 +1277,21 @@ window.DATEN = {
        8.85,
        7.8,
        7.8,
+       8.45,
+       7.9,
+       4.6,
+       8.75,
        8.3,
-       8.7,
-       8.85,
-       7.0,
-       7.4,
-       8.65,
-       8.3,
-       7.8,
-       8.35,
-       8.3,
-       7.1,
-       7.55,
+       8.55,
+       8.6,
+       7.95,
        7.75,
-       8.4,
-       8.5
+       7.2,
+       8.25,
+       2.8,
+       8.05,
+       8.35,
+       3.65
       ],
       "shortwave_radiation_sum": [
        22.57,
@@ -1323,14 +1323,14 @@ window.DATEN = {
        21.1,
        20.98,
        18.22,
-       23.68
+       6.39
       ]
      }
     },
     {
      "latitude": -1.8629174,
      "longitude": -80.699524,
-     "generationtime_ms": 1.7615556716918945,
+     "generationtime_ms": 8.128166198730469,
      "utc_offset_seconds": -18000,
      "timezone": "America/Guayaquil",
      "timezone_abbreviation": "GMT-5",
@@ -1343,10 +1343,10 @@ window.DATEN = {
       "precipitation": "mm"
      },
      "current": {
-      "time": "2026-12-21T17:45",
+      "time": "2026-12-21T19:30",
       "interval": 900,
-      "temperature_2m": 27.2,
-      "precipitation": 0.28
+      "temperature_2m": 26.2,
+      "precipitation": 0.1
      },
      "daily_units": {
       "time": "iso8601",
@@ -1421,7 +1421,7 @@ window.DATEN = {
        29.9,
        30.4,
        30.3,
-       29.5
+       27.2
       ],
       "temperature_2m_min": [
        24.5,
@@ -1485,7 +1485,7 @@ window.DATEN = {
        2.2,
        2.0,
        5.8,
-       23.6
+       25.85
       ],
       "precipitation_hours": [
        2.0,
@@ -1517,7 +1517,7 @@ window.DATEN = {
        16.0,
        14.0,
        16.0,
-       8.0
+       11.0
       ],
       "precipitation_probability_max": [
        41,
@@ -1536,20 +1536,20 @@ window.DATEN = {
        98,
        100,
        99,
-       77,
-       82,
-       100,
-       87,
-       72,
-       90,
-       78,
-       84,
-       94,
-       89,
-       83,
        81,
+       94,
+       100,
+       92,
+       69,
+       82,
+       70,
        80,
-       77
+       93,
+       96,
+       82,
+       86,
+       82,
+       76
       ],
       "uv_index_max": [
        7.8,
@@ -1567,21 +1567,21 @@ window.DATEN = {
        8.55,
        8.2,
        8.25,
-       8.65,
-       7.9,
-       7.85,
-       7.75,
-       5.5,
-       8.65,
-       8.3,
-       7.6,
+       8.2,
        8.4,
-       8.45,
-       7.2,
-       7.2,
-       7.9,
-       8.45,
-       8.4
+       6.25,
+       8.8,
+       8.7,
+       8.6,
+       8.65,
+       8.25,
+       7.55,
+       7.65,
+       8.2,
+       4.3,
+       8.0,
+       8.15,
+       4.85
       ],
       "shortwave_radiation_sum": [
        21.16,
@@ -1613,14 +1613,14 @@ window.DATEN = {
        21.14,
        21.31,
        18.17,
-       23.72
+       10.51
       ]
      }
     },
     {
      "latitude": -2.917399,
      "longitude": -78.994354,
-     "generationtime_ms": 1.6742944717407227,
+     "generationtime_ms": 18.726706504821777,
      "utc_offset_seconds": -18000,
      "timezone": "America/Guayaquil",
      "timezone_abbreviation": "GMT-5",
@@ -1633,9 +1633,9 @@ window.DATEN = {
       "precipitation": "mm"
      },
      "current": {
-      "time": "2026-12-21T17:45",
+      "time": "2026-12-21T19:30",
       "interval": 900,
-      "temperature_2m": 16.2,
+      "temperature_2m": 13.7,
       "precipitation": 0.0
      },
      "daily_units": {
@@ -1711,7 +1711,7 @@ window.DATEN = {
        20.4,
        20.6,
        19.0,
-       20.4
+       19.7
       ],
       "temperature_2m_min": [
        10.1,
@@ -1775,7 +1775,7 @@ window.DATEN = {
        8.8,
        8.4,
        3.2,
-       15.6
+       5.1
       ],
       "precipitation_hours": [
        10.0,
@@ -1807,7 +1807,7 @@ window.DATEN = {
        16.0,
        18.0,
        18.0,
-       15.0
+       14.0
       ],
       "precipitation_probability_max": [
        100,
@@ -1824,21 +1824,21 @@ window.DATEN = {
        99,
        100,
        100,
-       90,
-       97,
        96,
-       85,
-       77,
-       84,
-       96,
-       98,
        97,
-       100,
        95,
-       94,
+       96,
+       90,
        92,
        96,
-       92,
+       94,
+       100,
+       100,
+       98,
+       94,
+       96,
+       96,
+       96,
        96
       ],
       "uv_index_max": [
@@ -1857,21 +1857,21 @@ window.DATEN = {
        8.8,
        9.25,
        8.4,
-       8.35,
+       9.8,
        9.6,
        9.55,
-       5.75,
-       9.25,
-       9.6,
+       9.1,
+       9.55,
+       9.75,
+       8.95,
+       9.7,
+       6.85,
        8.65,
-       9.3,
-       1.05,
-       9.5,
-       8.6,
-       8.2,
-       1.3,
-       8.2,
-       9.5
+       7.9,
+       8.3,
+       3.15,
+       2.15,
+       9.05
       ],
       "shortwave_radiation_sum": [
        20.72,
@@ -1903,14 +1903,14 @@ window.DATEN = {
        18.93,
        13.49,
        13.15,
-       20.27
+       21.66
       ]
      }
     },
     {
      "latitude": -0.17574693,
      "longitude": -78.486755,
-     "generationtime_ms": 1.8301010131835938,
+     "generationtime_ms": 38.68567943572998,
      "utc_offset_seconds": -18000,
      "timezone": "America/Guayaquil",
      "timezone_abbreviation": "GMT-5",
@@ -1923,10 +1923,10 @@ window.DATEN = {
       "precipitation": "mm"
      },
      "current": {
-      "time": "2026-12-21T17:45",
+      "time": "2026-12-21T19:30",
       "interval": 900,
-      "temperature_2m": 15.3,
-      "precipitation": 0.03
+      "temperature_2m": 14.0,
+      "precipitation": 0.05
      },
      "daily_units": {
       "time": "iso8601",
@@ -2001,7 +2001,7 @@ window.DATEN = {
        19.9,
        18.6,
        19.4,
-       18.0
+       18.9
       ],
       "temperature_2m_min": [
        11.2,
@@ -2065,7 +2065,7 @@ window.DATEN = {
        27.2,
        6.8,
        6.8,
-       9.75
+       10.2
       ],
       "precipitation_hours": [
        18.0,
@@ -2097,7 +2097,7 @@ window.DATEN = {
        18.0,
        18.0,
        12.0,
-       20.0
+       15.0
       ],
       "precipitation_probability_max": [
        100,
@@ -2114,21 +2114,21 @@ window.DATEN = {
        94,
        86,
        90,
-       45,
+       41,
        81,
-       70,
-       86,
+       63,
+       92,
+       100,
+       100,
+       100,
+       100,
+       100,
+       96,
        98,
        100,
-       100,
-       100,
-       98,
-       92,
+       96,
        94,
-       94,
-       94,
-       92,
-       97,
+       90,
        98
       ],
       "uv_index_max": [
@@ -2147,21 +2147,21 @@ window.DATEN = {
        9.25,
        9.45,
        8.2,
-       3.55,
-       9.25,
-       9.3,
-       6.75,
+       4.65,
+       9.4,
+       9.7,
+       4.65,
+       5.1,
+       8.3,
+       9.2,
+       8.15,
+       8.3,
+       8.85,
        8.1,
-       7.0,
-       9.0,
-       7.95,
-       6.0,
-       9.25,
-       9.0,
-       8.7,
-       9.15,
-       8.95,
-       7.45
+       8.8,
+       9.4,
+       7.25,
+       6.85
       ],
       "shortwave_radiation_sum": [
        18.78,
@@ -2193,14 +2193,14 @@ window.DATEN = {
        21.09,
        18.63,
        16.73,
-       14.14
+       18.37
       ]
      }
     },
     {
      "latitude": -1.370826,
      "longitude": -78.40317,
-     "generationtime_ms": 1.8134117126464844,
+     "generationtime_ms": 33.658623695373535,
      "utc_offset_seconds": -18000,
      "timezone": "America/Guayaquil",
      "timezone_abbreviation": "GMT-5",
@@ -2213,10 +2213,10 @@ window.DATEN = {
       "precipitation": "mm"
      },
      "current": {
-      "time": "2026-12-21T17:45",
+      "time": "2026-12-21T19:30",
       "interval": 900,
-      "temperature_2m": 18.5,
-      "precipitation": 0.1
+      "temperature_2m": 17.8,
+      "precipitation": 0.03
      },
      "daily_units": {
       "time": "iso8601",
@@ -2291,7 +2291,7 @@ window.DATEN = {
        22.5,
        21.9,
        20.4,
-       21.0
+       23.1
       ],
       "temperature_2m_min": [
        12.3,
@@ -2355,7 +2355,7 @@ window.DATEN = {
        6.2,
        4.8,
        5.4,
-       6.35
+       2.45
       ],
       "precipitation_hours": [
        8.0,
@@ -2387,7 +2387,7 @@ window.DATEN = {
        18.0,
        24.0,
        18.0,
-       24.0
+       17.0
       ],
       "precipitation_probability_max": [
        100,
@@ -2404,21 +2404,21 @@ window.DATEN = {
        98,
        100,
        100,
-       91,
-       93,
-       97,
+       100,
+       78,
+       94,
        100,
        100,
        100,
        100,
        100,
-       97,
+       100,
        99,
-       95,
-       98,
-       98,
        97,
-       91,
+       100,
+       98,
+       100,
+       97,
        100
       ],
       "uv_index_max": [
@@ -2437,21 +2437,21 @@ window.DATEN = {
        5.05,
        4.05,
        9.45,
-       2.15,
-       6.15,
+       0.9,
+       7.8,
        7.2,
-       4.85,
-       7.95,
-       6.4,
-       6.75,
-       4.55,
-       1.2,
-       7.2,
+       6.8,
+       5.3,
+       5.45,
+       8.15,
+       5.8,
+       7.3,
        5.5,
-       2.5,
-       3.45,
+       2.75,
        5.0,
-       5.05
+       5.0,
+       2.35,
+       5.55
       ],
       "shortwave_radiation_sum": [
        18.36,
@@ -2483,14 +2483,14 @@ window.DATEN = {
        16.48,
        15.97,
        10.76,
-       10.73
+       14.19
       ]
      }
     },
     {
      "latitude": -1.0193322,
      "longitude": -77.811005,
-     "generationtime_ms": 2.3186206817626953,
+     "generationtime_ms": 33.200621604919434,
      "utc_offset_seconds": -18000,
      "timezone": "America/Guayaquil",
      "timezone_abbreviation": "GMT-5",
@@ -2503,10 +2503,10 @@ window.DATEN = {
       "precipitation": "mm"
      },
      "current": {
-      "time": "2026-12-21T17:45",
+      "time": "2026-12-21T19:30",
       "interval": 900,
-      "temperature_2m": 25.1,
-      "precipitation": 0.03
+      "temperature_2m": 23.7,
+      "precipitation": 0.0
      },
      "daily_units": {
       "time": "iso8601",
@@ -2613,7 +2613,7 @@ window.DATEN = {
        21.8,
        21.6,
        21.0,
-       20.1
+       20.4
       ],
       "precipitation_sum": [
        4.5,
@@ -2645,7 +2645,7 @@ window.DATEN = {
        11.2,
        10.0,
        4.0,
-       13.6
+       2.7
       ],
       "precipitation_hours": [
        9.0,
@@ -2677,7 +2677,7 @@ window.DATEN = {
        22.0,
        24.0,
        14.0,
-       13.0
+       9.0
       ],
       "precipitation_probability_max": [
        100,
@@ -2694,21 +2694,21 @@ window.DATEN = {
        96,
        100,
        92,
-       93,
-       84,
-       88,
-       82,
-       94,
-       88,
-       100,
+       95,
+       65,
+       90,
+       91,
+       90,
        98,
-       96,
+       100,
+       100,
+       94,
        87,
-       64,
        82,
-       81,
-       85,
-       70,
+       80,
+       90,
+       87,
+       90,
        71
       ],
       "uv_index_max": [
@@ -2727,21 +2727,21 @@ window.DATEN = {
        1.05,
        4.05,
        8.95,
-       0.85,
-       8.05,
+       1.05,
+       7.05,
        8.8,
+       8.2,
+       7.55,
+       7.5,
+       8.3,
+       8.25,
+       7.2,
        8.4,
-       8.75,
-       6.3,
-       7.7,
-       8.65,
-       1.1,
-       8.65,
-       8.7,
-       6.95,
-       3.75,
-       7.95,
-       8.65
+       0.95,
+       7.55,
+       3.35,
+       7.35,
+       7.85
       ],
       "shortwave_radiation_sum": [
        19.17,
@@ -2773,14 +2773,14 @@ window.DATEN = {
        16.3,
        13.85,
        10.04,
-       19.64
+       20.25
       ]
      }
     },
     {
      "latitude": -0.456942,
      "longitude": -76.97183,
-     "generationtime_ms": 2.057790756225586,
+     "generationtime_ms": 1668.5566902160645,
      "utc_offset_seconds": -18000,
      "timezone": "America/Guayaquil",
      "timezone_abbreviation": "GMT-5",
@@ -2793,9 +2793,9 @@ window.DATEN = {
       "precipitation": "mm"
      },
      "current": {
-      "time": "2026-12-21T17:45",
+      "time": "2026-12-21T19:30",
       "interval": 900,
-      "temperature_2m": 25.3,
+      "temperature_2m": 24.8,
       "precipitation": 0.0
      },
      "daily_units": {
@@ -2871,7 +2871,7 @@ window.DATEN = {
        29.9,
        27.0,
        27.7,
-       30.5
+       33.2
       ],
       "temperature_2m_min": [
        23.3,
@@ -2903,7 +2903,7 @@ window.DATEN = {
        23.2,
        23.2,
        22.9,
-       21.8
+       22.1
       ],
       "precipitation_sum": [
        15.0,
@@ -2935,7 +2935,7 @@ window.DATEN = {
        5.6,
        25.4,
        27.4,
-       19.85
+       8.45
       ],
       "precipitation_hours": [
        11.0,
@@ -2967,7 +2967,7 @@ window.DATEN = {
        24.0,
        24.0,
        24.0,
-       20.0
+       14.0
       ],
       "precipitation_probability_max": [
        100,
@@ -2984,22 +2984,22 @@ window.DATEN = {
        100,
        100,
        98,
-       90,
-       89,
-       49,
-       53,
-       71,
-       71,
-       94,
-       82,
-       94,
+       80,
        93,
-       76,
-       65,
+       63,
+       61,
+       73,
+       67,
        80,
        82,
-       78,
-       58
+       88,
+       91,
+       86,
+       80,
+       65,
+       83,
+       88,
+       60
       ],
       "uv_index_max": [
        8.6,
@@ -3017,21 +3017,21 @@ window.DATEN = {
        3.7,
        5.2,
        8.7,
-       1.35,
-       8.15,
+       6.55,
        8.75,
+       8.25,
        8.75,
-       8.2,
-       7.65,
-       7.65,
-       8.45,
-       1.95,
-       8.6,
-       7.55,
+       7.6,
        7.5,
-       1.75,
-       5.95,
-       7.45
+       8.65,
+       7.9,
+       4.35,
+       8.05,
+       0.6,
+       7.6,
+       8.35,
+       3.5,
+       8.25
       ],
       "shortwave_radiation_sum": [
        17.7,
@@ -3063,7 +3063,7 @@ window.DATEN = {
        16.21,
        9.47,
        9.28,
-       20.89
+       20.77
       ]
      }
     }
