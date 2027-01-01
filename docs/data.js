@@ -1,6 +1,6 @@
 window.DATEN = {
  "enso": {
-  "stand": "2027-01-01T06:46:39+00:00",
+  "stand": "2027-01-01T19:48:40+00:00",
   "daten": {
    "reihe": [
     [
@@ -411,7 +411,7 @@ window.DATEN = {
   }
  },
  "reisehinweis": {
-  "stand": "2027-01-01T06:46:40+00:00",
+  "stand": "2027-01-01T19:48:42+00:00",
   "daten": {
    "geaendert": "2026-12-14T13:35:49+00:00",
    "warnung": false,
@@ -420,8 +420,20 @@ window.DATEN = {
   }
  },
  "news": {
-  "stand": "2027-01-01T06:46:41+00:00",
+  "stand": "2027-01-01T19:48:43+00:00",
   "daten": [
+   {
+    "titel": "Dengue récord, arroz en riesgo y escuelas al límite, lo que El Niño deja a Ecuador para 2027",
+    "link": "https://www.primicias.ec/sociedad/impactos-fenomeno-nino-2027-salud-dengue-educacion-arroz-camaron-banano-140193/",
+    "zeit": "2027-01-01T10:55:00+00:00",
+    "titel_en": null
+   },
+   {
+    "titel": "El Niño en Ecuador: ¿Qué se espera para 2027 y cuáles podrían ser los meses más críticos?",
+    "link": "https://www.primicias.ec/sociedad/fenomeno-nino-ecuador-2027-pronostico-lluvias-riesgos-140560/",
+    "zeit": "2027-01-01T09:30:00+00:00",
+    "titel_en": null
+   },
    {
     "titel": "Ecuador registra 114 muertos por el fenómeno de El Niño",
     "link": "https://www.primicias.ec/sociedad/ecuador-muertos-fenomeno-elnino-atacames-tulcan-esmeraldas-140722/",
@@ -439,16 +451,10 @@ window.DATEN = {
     "link": "https://www.primicias.ec/sociedad/lluvias-ecuador-31diciembre-1enero-clima-inamhi-fenomeno-elnino-140692/",
     "zeit": "2026-12-31T18:13:02+00:00",
     "titel_en": "This is the rain forecast in Ecuador for January 1, New Year's holiday 2027"
-   },
-   {
-    "titel": "Evacuaciones por El Niño: Guayas concentra más de la mitad de las personas expuestas que deberán dejar sus hogares",
-    "link": "https://www.primicias.ec/sociedad/fenomeno-elnino-listado-sectores-evacuaciones-obligatorias-catones-provincias-guayas-concentra-mitad-poblacion-riesgo-ecuador-140668/",
-    "zeit": "2026-12-31T16:29:13+00:00",
-    "titel_en": "Evacuations due to El Niño: Guayas concentrates more than half of the exposed people who will have to leave their homes"
    }
   ]
  },
- "lauf": "2027-01-01T06:46:46+00:00",
+ "lauf": "2027-01-01T19:48:44+00:00",
  "wetter": {
   "stand": "2027-01-01T06:46:43+00:00",
   "daten": {
